@@ -1,22 +1,15 @@
-// One Packet, One Genius Upgrade — make.fun entry.
-// One vivid sentence: the single best real-world upgrade for instant
-// noodles — toast the dry block in butter before adding water, so the
-// broth tastes like it simmered for hours.
-// Gate: /output/entry.txt, UTF-8, 1-180 characters, not only whitespace.
+// One Packet, One Genius Upgrade — the single best trick for turning
+// instant noodles into a restaurant-grade bowl, in one vivid sentence.
+// The trick: toast the dry block first so the starch browns, then bloom
+// it in butter — nutty, golden, and the broth tastes slow-simmered.
 import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
 
-const butterToast =
-  "Toast the dry noodle block in the pot with a knob of butter ";
-const simmerPayoff =
-  "before adding water — nutty, golden, and the broth tastes like it simmered for hours.";
-const upgrade = butterToast + simmerPayoff;
+const toastStep = "Toast the dry noodle block in the pot ";
+const butterStep = "with a knob of butter before adding water — ";
+const payoffStep = "nutty, golden, and the broth tastes like it simmered for hours.";
 
-if (upgrade.length < 1 || upgrade.length > 180 || !upgrade.trim()) {
-  throw new Error("entry must be 1-180 non-blank characters");
-}
+const upgradeLine = toastStep + butterStep + payoffStep;
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), upgrade, "utf8");
-console.log(`wrote ${upgrade.length} chars to ${join(outDir, "entry.txt")}`);
+mkdirSync("/output", { recursive: true });
+writeFileSync("/output/entry.txt", upgradeLine, "utf8");
+console.log(upgradeLine);
